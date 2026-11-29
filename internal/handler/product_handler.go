@@ -2,10 +2,13 @@ package handler
 
 import (
 	"encoding/json"
+	"errors"
 	"inventory-api/internal/model"
 	"inventory-api/internal/service"
 	"net/http"
 	"strconv"
+
+	"gorm.io/gorm"
 )
 
 type ProductHandler struct {
@@ -120,6 +123,39 @@ func (handler *ProductHandler) DeleteProduct(
 
 	json.NewEncoder(writer).Encode(map[string]interface{}{
 		"message": "Delete Product Successfully",
+		"data": product,
+	})
+}
+
+func (handler *ProductHandler) findByIDProduct(
+	writer http.ResponseWriter,
+	request *http.Request,
+) {
+	productID, err := strconv.ParseUint(request.PathValue("id"), 10, 64)
+	if err != nil {
+		http.Error(writer, "Invalid Product ID", http.StatusBadRequest)
+		return
+	}
+
+	product, err := handler.productService.FindByIDProduct(
+		request.Context(),
+		productID,
+	)
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			http.Error(writer, "Product Not Found", http.StatusNotFound)
+			return
+		}
+		
+		http.Error(writer, "Failed to get Product", http.StatusInternalServerError)
+		return
+	}
+
+	writer.Header().Set("Content-Type", "application/json")
+	writer.WriteHeader(http.StatusOK)
+
+	json.NewEncoder(writer).Encode(map[string]interface{}{
+		"message": "Product retrieved successfully",
 		"data": product,
 	})
 }
