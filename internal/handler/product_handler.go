@@ -159,3 +159,24 @@ func (handler *ProductHandler) findByIDProduct(
 		"data": product,
 	})
 }
+
+func (handler *ProductHandler) findAllProduct(
+	writer http.ResponseWriter,
+	request *http.Request,
+) {
+ 
+	product, err := handler.productService.FindAllProduct(
+		request.Context(),
+	)
+	if err != nil {
+		http.Error(writer, "Failed to get Product", http.StatusBadRequest)
+	}
+
+	writer.Header().Set("Content-Type", "application/json")
+	writer.WriteHeader(http.StatusOK)
+
+	json.NewEncoder(writer).Encode(map[string]interface{}{
+		"message" : "Successfully Get Product",
+		"data": product,
+	})
+}
