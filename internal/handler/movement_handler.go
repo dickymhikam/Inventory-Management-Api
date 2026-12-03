@@ -2,10 +2,13 @@ package handler
 
 import (
 	"encoding/json"
+	"errors"
 	"inventory-api/internal/model"
 	"inventory-api/internal/service"
 	"net/http"
 	"strconv"
+
+	"gorm.io/gorm"
 )
 
 type MovementHandler struct {
@@ -116,5 +119,60 @@ func (handler *MovementHandler) deleteMovement(
 	json.NewEncoder(writer).Encode(map[string]interface{}{
 		"message" : "Successfully Delete Movement",
 		"data" : movement, 
+	})
+}
+
+func (handler *MovementHandler) findByIDMovement(
+	writer http.ResponseWriter, 
+	request *http.Request,
+) {
+	movementID , err := strconv.ParseUint(request.PathValue("id"),10,64)
+	if err != nil {
+		http.Error(writer, "Invalid Movement ID", http.StatusBadRequest)
+		return
+	}
+
+	movement ,err := handler.movementService.FindByIDMovement(
+		request.Context(),
+		movementID,
+	)
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			http.Error(writer, "Movement Not Found", http.StatusNotFound)
+		} 
+		http.Error(writer, "Invalid to get Movement", http.StatusInternalServerError)
+	}
+
+	writer.Header().Set("Content-Type", "application/json")
+	writer.WriteHeader(http.StatusOK)
+
+	json.NewEncoder(writer).Encode(map[string]interface{}{
+		"message": "Successfully Update Movement",
+		"data" : movement,
+	})
+}
+
+
+func (handler *MovementHandler) findAllMovement(
+	writer http.ResponseWriter, 
+	request *http.Request,
+) {
+	movement, err := handler.movementService.FindAllMovement(
+		request.Context(),
+	)
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound){
+		http.Error(writer, "Movement Not Found", http.StatusNotFound)
+	}
+		http.Error(writer, "Failed get Movement", http.StatusInternalServerError)
+		return
+	}
+	
+	writer.Header().Set("Content-Type", "application/json")
+	writer.WriteHeader(http.StatusOK)
+
+	json.NewEncoder(writer).Encode(map[string]interface{}{
+		"message" : "Successfully get All Movement",
+		"data" : movement,
 	})
 }
