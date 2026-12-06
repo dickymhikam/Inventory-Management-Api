@@ -20,7 +20,7 @@ func NewUserService(userRepository interfaces.UserRepository, db *gorm.DB) *User
 	}
 }
 
-func (service *UserService) SaveUser(
+func (service *UserService) CreateUser(
 	ctx context.Context,
 	user *model.Users,
 )error{
