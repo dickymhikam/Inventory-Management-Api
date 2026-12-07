@@ -3,6 +3,7 @@ package handler
 import (
 	"encoding/json"
 	"errors"
+	"inventory-api/internal/dto/request"
 	"inventory-api/internal/dto/response"
 	"inventory-api/internal/model"
 	"inventory-api/internal/service"
@@ -22,16 +23,22 @@ func NewUserHandler(userService service.UserService) *UserHandler{
 	}
 }
 
-func (handler *UserHandler) createUser(
+func (handler *UserHandler) CreateUser(
 	writer http.ResponseWriter,
 	Request *http.Request,
 ) {
-	var user model.Users
+	var userRequest request.CreateUserRequest
 
-	err := json.NewDecoder(Request.Body).Decode(&user)
+	err := json.NewDecoder(Request.Body).Decode(&userRequest)
 	if err != nil {
 		http.Error(writer, "Invalid Request Body", http.StatusBadRequest)
 		return
+	}
+
+	user := model.Users{
+		Name: userRequest.Name,
+		Email: userRequest.Email,
+		Password: userRequest.Password,
 	}
 
 	err = handler.userService.CreateUser(
@@ -53,7 +60,7 @@ func (handler *UserHandler) createUser(
 
 }
 
-func (handler *UserHandler) updateUser(
+func (handler *UserHandler) UpdateUser(
 	writer http.ResponseWriter, 
 	request *http.Request,
 ) {
@@ -91,7 +98,7 @@ func (handler *UserHandler) updateUser(
 	})
 }
 
-func (handler *UserHandler) findByIDUser(
+func (handler *UserHandler) FindByIDUser(
 	writer http.ResponseWriter, 
 	request *http.Request,
 ) {
@@ -124,7 +131,7 @@ func (handler *UserHandler) findByIDUser(
 	})
 }
 
-func (handler *UserHandler) findByEmailUser(
+func (handler *UserHandler) FindByEmailUser(
 	writer http.ResponseWriter, 
 	request *http.Request,
 ) {
