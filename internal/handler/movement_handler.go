@@ -21,7 +21,7 @@ func NewMovementHandler(movementService service.MovementService) *MovementHandle
 	}
 }
 
-func (handler *MovementHandler) createMovement(
+func (handler *MovementHandler) CreateMovement(
 	writer http.ResponseWriter,
 	request *http.Request,
 ) {
@@ -51,7 +51,7 @@ func (handler *MovementHandler) createMovement(
 	})
 }
 
-func (handler *MovementHandler) updateMovement(
+func (handler *MovementHandler) UpdateMovement(
 	writer http.ResponseWriter, 
 	request *http.Request,
 ) {
@@ -85,7 +85,7 @@ func (handler *MovementHandler) updateMovement(
 	})
 }
 
-func (handler *MovementHandler) deleteMovement(
+func (handler *MovementHandler) DeleteMovement(
 	writer http.ResponseWriter,
 	request *http.Request,
 ) {
@@ -122,7 +122,7 @@ func (handler *MovementHandler) deleteMovement(
 	})
 }
 
-func (handler *MovementHandler) findByIDMovement(
+func (handler *MovementHandler) FindByIDMovement(
 	writer http.ResponseWriter, 
 	request *http.Request,
 ) {
@@ -153,7 +153,7 @@ func (handler *MovementHandler) findByIDMovement(
 }
 
 
-func (handler *MovementHandler) findAllMovement(
+func (handler *MovementHandler) FindAllMovement(
 	writer http.ResponseWriter, 
 	request *http.Request,
 ) {

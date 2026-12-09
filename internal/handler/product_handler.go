@@ -22,7 +22,7 @@ func NewProductHandler(productService service.ProductService) *ProductHandler  {
 }
 
 
-func (handler *ProductHandler) createProduct(
+func (handler *ProductHandler) CreateProduct(
 	writer http.ResponseWriter,
 	request *http.Request,
 ) {
@@ -127,7 +127,7 @@ func (handler *ProductHandler) DeleteProduct(
 	})
 }
 
-func (handler *ProductHandler) findByIDProduct(
+func (handler *ProductHandler) FindByIDProduct(
 	writer http.ResponseWriter,
 	request *http.Request,
 ) {
@@ -160,7 +160,7 @@ func (handler *ProductHandler) findByIDProduct(
 	})
 }
 
-func (handler *ProductHandler) findAllProduct(
+func (handler *ProductHandler) FindAllProduct(
 	writer http.ResponseWriter,
 	request *http.Request,
 ) {

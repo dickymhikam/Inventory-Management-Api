@@ -13,7 +13,7 @@ type ProductService struct {
 	db                *gorm.DB
 }
 
-func NewProductServices(db *gorm.DB, productRepository interfaces.ProductRepository) *ProductService{
+func NewProductService(db *gorm.DB, productRepository interfaces.ProductRepository) *ProductService{
 	return &ProductService{
 		db: db,
 		productRepository: productRepository,

@@ -21,7 +21,7 @@ func NewCategoryHandler(categoryService service.CategoryService) *CategoryHandle
 	}
 }
 
-func (handler *CategoryHandler) createCategory(
+func (handler *CategoryHandler) CreateCategory(
 	writer http.ResponseWriter,
 	request *http.Request,
 ) {
@@ -52,7 +52,7 @@ func (handler *CategoryHandler) createCategory(
 	})
 }
 
-func (handler *CategoryHandler) updateCategory(
+func (handler *CategoryHandler) UpdateCategory(
 	writer http.ResponseWriter,
 	request *http.Request,
 ) {
@@ -90,7 +90,7 @@ func (handler *CategoryHandler) updateCategory(
 	})
 }
 
-func (handler *CategoryHandler) deleteCategory(
+func (handler *CategoryHandler) DeleteCategory(
 	writer http.ResponseWriter,
 	request *http.Request,
 ) {
@@ -128,7 +128,7 @@ func (handler *CategoryHandler) deleteCategory(
 	})
 }
 
-func (handler *CategoryHandler) findByIDCategory(
+func (handler *CategoryHandler) FindByIDCategory(
 	writer http.ResponseWriter,
 	request *http.Request,
 ) {
@@ -159,7 +159,7 @@ func (handler *CategoryHandler) findByIDCategory(
 }
 
 
-func (handler *CategoryHandler) findAllCategory(
+func (handler *CategoryHandler) FindAllCategory(
 	writer http.ResponseWriter,
 	request *http.Request,
 ) {
