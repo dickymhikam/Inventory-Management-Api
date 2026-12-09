@@ -13,10 +13,10 @@ type CategoryService struct {
 	db                 *gorm.DB
 }
 
-func NewCategoryService(categoryRepository interfaces.CategoryRepository, db *gorm.DB) *CategoryService{
+func NewCategoryService(db *gorm.DB, categoryRepository interfaces.CategoryRepository) *CategoryService{
 	return &CategoryService{
-		categoryRepository: categoryRepository,
 		db:db,
+		categoryRepository: categoryRepository,
 	}
 }
 

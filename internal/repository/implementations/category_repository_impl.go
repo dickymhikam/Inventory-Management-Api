@@ -49,7 +49,7 @@ func (repository *categoryRepository) FindByID(
 )(*model.Categories, error){
 	var category model.Categories
 
-	err := tx.WithContext(ctx).First(&category, categoryID).Error
+	err := tx.WithContext(ctx).Preload("Product").First(&category, categoryID).Error
 	if err != nil {
 		return nil, err
 	}
@@ -62,7 +62,7 @@ func (repository *categoryRepository) FindAll(
 )([]*model.Categories, error){
 	var category []*model.Categories
 
-	err := tx.WithContext(ctx).Find(&category).Error
+	err := tx.WithContext(ctx).Preload("Product").Find(&category).Error
 	if err != nil {
 		return nil, err
 	}

@@ -13,10 +13,10 @@ type UserService struct {
 	db *gorm.DB
 }
 
-func NewUserService(userRepository interfaces.UserRepository, db *gorm.DB) *UserService{
+func NewUserService(db *gorm.DB, userRepository interfaces.UserRepository) *UserService{
 	return &UserService{
-		userRepository: userRepository,
 		db: db,
+		userRepository: userRepository,
 	}
 }
 

@@ -3,6 +3,7 @@ package handler
 import (
 	"encoding/json"
 	"errors"
+	"inventory-api/internal/dto/response"
 	"inventory-api/internal/model"
 	"inventory-api/internal/service"
 	"net/http"
@@ -96,23 +97,18 @@ func (handler *ProductHandler) DeleteProduct(
 	writer http.ResponseWriter,
 	request *http.Request,
 ) {
-	var product *model.Products	
+	var product model.Products	
 
 	productID, err := strconv.ParseUint(request.PathValue("id"),10, 64,)
 	if err !=  nil {
 		http.Error(writer, "Invalid Product ID", http.StatusBadRequest)
 	}
 
-	err = json.NewDecoder(request.Body).Decode(&product)
-	if err != nil {
-		http.Error(writer, "Invalid request body", http.StatusBadRequest)
-	}
-
 	product.ID = productID
 
 	err = handler.productService.DeleteProduct(
 		request.Context(),
-		product,
+		&product,
 	)
 	if err != nil {
 		http.Error(writer, "Failed to Delete Product", http.StatusInternalServerError)
@@ -156,7 +152,7 @@ func (handler *ProductHandler) FindByIDProduct(
 
 	json.NewEncoder(writer).Encode(map[string]interface{}{
 		"message": "Product retrieved successfully",
-		"data": product,
+		"data": response.ProductResponse(product),
 	})
 }
 

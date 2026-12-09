@@ -1,6 +1,7 @@
 package main
 
 import (
+	"inventory-api/internal/config"
 	"inventory-api/internal/database"
 	"inventory-api/internal/handler"
 	"inventory-api/internal/repository/implementations"
@@ -11,7 +12,15 @@ import (
 )
 
 func main() {
-	db := database.OpenConnection()
+	cfg, err := config.LoadConfig()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	db, err := database.OpenConnection(cfg)
+	if err != nil {
+		log.Fatal(err)
+	} 
 
 	// Repository
 	userRepository := implementations.NewUserRepository(db)
@@ -23,7 +32,7 @@ func main() {
 	userService := service.NewUserService(db, userRepository)
 	categoryService := service.NewCategoryService(db, categoryRepository)
 	productService := service.NewProductService(db, productRepository)
-	movementService := service.NewMovementService(db, movementRepository)
+	movementService := service.NewMovementService(db, movementRepository) 
 
 	// Handler
 	userHandler := handler.NewUserHandler(*userService)

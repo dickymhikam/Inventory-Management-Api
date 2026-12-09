@@ -30,7 +30,7 @@ func (repository *productRepository) Update(
 	ctx context.Context,
 	tx *gorm.DB,
 	product *model.Products,
-)error {
+) error {
 	return tx.WithContext(ctx).Updates(product).Error
 }
 
@@ -46,23 +46,23 @@ func (repository *productRepository) FindByID(
 	ctx context.Context,
 	tx *gorm.DB,
 	productID uint64,
-)(*model.Products, error){
+) (*model.Products, error) {
 	var product model.Products
 
-	err := tx.WithContext(ctx).First(&product, productID).Error
+	err := tx.WithContext(ctx).Preload("Category").Preload("Movement").First(&product, productID).Error
 	if err != nil {
 		return nil, err
 	}
 	return &product, nil
 }
 
-func (repository *productRepository) FindAll (
+func (repository *productRepository) FindAll(
 	ctx context.Context,
 	tx *gorm.DB,
 ) ([]*model.Products, error) {
 	var product []*model.Products
 
-	err := tx.WithContext(ctx).Find(&product).Error
+	err := tx.WithContext(ctx).Preload("Category").Preload("Movement").Find(&product).Error
 	if err != nil {
 		return nil, err
 	}

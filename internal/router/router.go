@@ -27,14 +27,14 @@ func NewRouter(
 	mux.HandleFunc("GET /categories/{id}", categoryHandler.FindByIDCategory)
 	mux.HandleFunc("GET /categories", categoryHandler.FindAllCategory)
 	
-	// Category Route
+	// Product Route
 	mux.HandleFunc("POST /product", productHandler.CreateProduct)
 	mux.HandleFunc("PUT /product/{id}", productHandler.UpdateProduct)
 	mux.HandleFunc("DELETE /product/{id}", productHandler.DeleteProduct)
 	mux.HandleFunc("GET /product/{id}", productHandler.FindByIDProduct)
 	mux.HandleFunc("GET /product", productHandler.FindAllProduct)
 
-	// Category Route
+	// Movement Route
 	mux.HandleFunc("POST /movement", movementHandler.CreateMovement)
 	mux.HandleFunc("PUT /movement/{id}", movementHandler.UpdateMovement)
 	mux.HandleFunc("DELETE /movement/{id}", movementHandler.DeleteMovement)

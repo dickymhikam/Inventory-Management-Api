@@ -3,6 +3,7 @@ package handler
 import (
 	"encoding/json"
 	"errors"
+	"inventory-api/internal/dto/response"
 	"inventory-api/internal/model"
 	"inventory-api/internal/service"
 	"net/http"
@@ -12,10 +13,10 @@ import (
 )
 
 type CategoryHandler struct {
-  categoryService service.CategoryService
+	categoryService service.CategoryService
 }
 
-func NewCategoryHandler(categoryService service.CategoryService) *CategoryHandler  {
+func NewCategoryHandler(categoryService service.CategoryService) *CategoryHandler {
 	return &CategoryHandler{
 		categoryService: categoryService,
 	}
@@ -25,7 +26,7 @@ func (handler *CategoryHandler) CreateCategory(
 	writer http.ResponseWriter,
 	request *http.Request,
 ) {
-	var category model.Categories	
+	var category model.Categories
 
 	err := json.NewDecoder(request.Body).Decode(&category)
 	if err != nil {
@@ -48,7 +49,7 @@ func (handler *CategoryHandler) CreateCategory(
 
 	json.NewEncoder(writer).Encode(map[string]interface{}{
 		"message": "Category created successfully",
-		"data" : category,
+		"data":    category,
 	})
 }
 
@@ -86,7 +87,7 @@ func (handler *CategoryHandler) UpdateCategory(
 
 	json.NewEncoder(writer).Encode(map[string]interface{}{
 		"message": "Category Successfully to Update",
-		"data": category,
+		"data":    category,
 	})
 }
 
@@ -99,12 +100,6 @@ func (handler *CategoryHandler) DeleteCategory(
 	categoryID, err := strconv.ParseUint(request.PathValue("id"), 10, 64)
 	if err != nil {
 		http.Error(writer, "Invalid Category ID", http.StatusBadRequest)
-		return 
-	}
-
-	err = json.NewDecoder(request.Body).Decode(category)
-	if err != nil {
-		http.Error(writer, "Invalid Request Body", http.StatusBadRequest)
 		return
 	}
 
@@ -124,7 +119,7 @@ func (handler *CategoryHandler) DeleteCategory(
 
 	json.NewEncoder(writer).Encode(map[string]interface{}{
 		"message": "Category Successfully to Delete",
-		"data" : category,
+		"data":    category,
 	})
 }
 
@@ -132,7 +127,7 @@ func (handler *CategoryHandler) FindByIDCategory(
 	writer http.ResponseWriter,
 	request *http.Request,
 ) {
-	categoryID, err := strconv.ParseUint(request.PathValue("id"),10, 64)
+	categoryID, err := strconv.ParseUint(request.PathValue("id"), 10, 64)
 	if err != nil {
 		http.Error(writer, "Invalid Product ID", http.StatusBadRequest)
 	}
@@ -153,11 +148,10 @@ func (handler *CategoryHandler) FindByIDCategory(
 	writer.WriteHeader(http.StatusOK)
 
 	json.NewEncoder(writer).Encode(map[string]interface{}{
-		"message" : "Successfully Found ID",
-		"data": category,
+		"message": "Successfully Found ID",
+		"data":   response.CategoryResponseDTO(category),
 	})
 }
-
 
 func (handler *CategoryHandler) FindAllCategory(
 	writer http.ResponseWriter,
@@ -179,7 +173,7 @@ func (handler *CategoryHandler) FindAllCategory(
 	writer.WriteHeader(http.StatusOK)
 
 	json.NewEncoder(writer).Encode(map[string]interface{}{
-		"message" : "Successfully get Category",
-		"data": category,
+		"message": "Successfully get Category",
+		"data": response.CategoryResponses(category),
 	})
 }
